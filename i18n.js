@@ -1,5 +1,5 @@
 import {renderMathText,updateMathElement} from './assets/math.js?v=fullaudit2';
-import {fromEnglish} from './romance.js?v=editorial1';
+import {fromEnglish} from './romance.js?v=explanations2';
 // Presentation-only localization. Physics state and saved notebook data stay unchanged.
 const pairs = [
 ['Створено астрофізикинею','Created by astrophysicist'],['Оленою Компанієць','Olena Kompaniiets'],['за допомогою GPT-6 Astra.','with the help of GPT-6 Astra.'],['Контакти:','Contact:'],['Контакти','Contact'],

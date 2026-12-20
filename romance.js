@@ -181,6 +181,7 @@ Cart 2 motion|Moto del carrello 2|Movimiento del carrito 2
 Chemical|Chimica|Química
 Visible light|Luce visibile|Luz visible
 Time|Tempo|Tiempo
+Speed|Velocità|Rapidez
 Reserve|Riserva|Reserva
 Power|Potenza|Potencia
 Momentum|Quantità di moto|Cantidad de movimiento
