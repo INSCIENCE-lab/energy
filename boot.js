@@ -9,7 +9,7 @@ const lang=new URLSearchParams(location.search).get('lang');
 const [loading,failure,retryLabel]=Object.hasOwn(messages,lang)?messages[lang]:messages.uk;
 status.textContent=loading;
 try {
- await import('./app.js?v=vectors1');
+ await import('./app.js?v=locale2');
  await import('./mobile-scene.js?v=mobile1');
  status.remove();
 } catch(error) {

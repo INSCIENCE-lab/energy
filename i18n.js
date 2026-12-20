@@ -87,6 +87,7 @@ export function initLanguage(onChange){
  const initial=['uk','en','it','es'].includes(requested)?requested:['uk','en','it','es'].includes(saved)?saved:'uk';
  const originalTitle=document.title,description=document.querySelector('meta[name="description"]'),originalDescription=description?.content;
  const apply=lang=>{
+  document.dispatchEvent(new Event('lab-before-translate'));
   language=lang;document.documentElement.lang=lang;
   document.querySelector('.language-switch').setAttribute('aria-label',({uk:'Мова',en:'Language',it:'Lingua',es:'Idioma'})[lang]);
   document.title=translate(originalTitle);if(description)description.content=translate(originalDescription);
