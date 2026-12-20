@@ -1,5 +1,5 @@
 const svgDefs='<defs><filter id="softShadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3b234c" flood-opacity=".14"/></filter><linearGradient id="ballFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9969bc"/><stop offset="1" stop-color="#8303DC"/></linearGradient><linearGradient id="cartFill"><stop stop-color="#8303DC"/><stop offset="1" stop-color="#8303DC"/></linearGradient><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="#8303DC"/></marker></defs>';
-const svgText=(x,y,t,fill='#7e6a8c',size=12,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-family="NAMU, sans-serif">${t}</text>`;
+const svgText=(x,y,t,fill='#7e6a8c',size=12,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${Math.max(size,15)}" font-family="NAMU, sans-serif">${t}</text>`;
 const heat=(x,y,scale=1)=>`<g stroke="#e36b39" stroke-width="2" fill="none" opacity="${scale}"><path d="M${x-14} ${y}q-8-8 0-16t0-16M${x} ${y-5}q-8-8 0-16t0-16M${x+14} ${y}q-8-8 0-16t0-16"/></g>`;
 export function energyScene(current,model,fmt,{prefix='',labels=true}={}){
  const s=model.snapshot(),p=model.p,st=s.state,losses=model.losses;

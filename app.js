@@ -1,4 +1,4 @@
-import {energyScene} from './energy-scene.js';
+import {energyScene} from './energy-scene.js?v=read2';
 import {mountEnergyPreviews} from './energy-previews.js';
 import {energyTopics} from './energy-topics.js?v=editorial1';
 import {Experiment,definitions,defaults,energyInfo,DT} from './physics.js?v=editorial1';
