@@ -1,5 +1,5 @@
 import {renderMathText,updateMathElement} from './assets/math.js?v=fullaudit2';
-import {fromEnglish} from './romance.js?v=explanations2';
+import {fromEnglish} from './romance.js?v=vectors1';
 // Presentation-only localization. Physics state and saved notebook data stay unchanged.
 const pairs = [
 ['Створено астрофізикинею','Created by astrophysicist'],['Оленою Компанієць','Olena Kompaniiets'],['за допомогою GPT-6 Astra.','with the help of GPT-6 Astra.'],['Контакти:','Contact:'],['Контакти','Contact'],
@@ -24,7 +24,7 @@ const pairs = [
 ['Дата','Date'],['Дослід','Experiment'],['Опір або непружність','Drag or inelasticity'],['Параметри (СІ)','Parameters (SI)'],['Початкова енергія','Initial energy'],['Відносна похибка','Relative error'],['Висновок','Conclusion'],['Із перетворенням у внутрішню енергію','With conversion to internal energy'],['Ідеальна модель','Ideal model'],['так','yes'],['ні','no'],['до','before'],['після','after'],['енергія','energy'],
 ['Eпруж','E_el'],['Eхім','E_chem'],['Eсвітло','E_light'],['Eмех','E_mech'],['Н/м','N/m'],['кг·м/с','kg·m/s'],['м/с²','m/s²'],['м/с','m/s'],['с⁻¹','s⁻¹'],['Дж','J'],['Вт','W'],['кг','kg'],['м','m'],['с','s'],['0,5×','0.5×']
 ];
-pairs.push(["У цій моделі η — частка енергії батареї, що переходить у видиме світло. Опір у механічних дослідах задається силою F = −mγv, тому γ має одиницю с⁻¹. Для зіткнення e — відношення відносної швидкості віддалення візків до відносної швидкості їхнього зближення перед ударом.", "In this model, η is the fraction of battery energy converted to visible light. Mechanical drag follows F = −mγv, so γ has units of s⁻¹. For collisions, e is the relative separation speed after impact divided by the relative approach speed before impact."]);
+pairs.push(["У цій моделі η — частка енергії батареї, що переходить у видиме світло. Опір у механічних дослідах задається силою F⃗ = −mγv⃗, тому γ має одиницю с⁻¹. Для зіткнення e — відношення відносної швидкості віддалення візків до відносної швидкості їхнього зближення перед ударом.", "In this model, η is the fraction of battery energy converted to visible light. Mechanical drag follows F⃗ = −mγv⃗, so γ has units of s⁻¹. For collisions, e is the relative separation speed after impact divided by the relative approach speed before impact."]);
 pairs.push(['Теорія','Theory'],['Обери дослід','Choose an experiment'],['Перейти до змісту','Skip to content']);
 pairs.push(["Під час спуску тягарця його швидкість зростає. Частина механічної енергії переходить у внутрішню енергію тягарця й довкілля, якщо ввімкнути опір повітря.", "As the bob swings down, potential energy becomes kinetic energy. When air resistance is enabled, some mechanical energy becomes internal energy in the bob and its surroundings."],
  ["На спуску візок набирає швидкість, а на підйомі сповільнюється. За наявності опору частина механічної енергії переходить у внутрішню.", "The cart speeds up downhill and slows down uphill. With drag, some mechanical energy becomes internal energy."],

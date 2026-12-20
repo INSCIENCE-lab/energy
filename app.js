@@ -1,8 +1,8 @@
 import {energyScene} from './energy-scene.js?v=read2';
 import {mountEnergyPreviews} from './energy-previews.js';
-import {energyTopics} from './energy-topics.js?v=editorial1';
+import {energyTopics} from './energy-topics.js?v=vectors1';
 import {Experiment,definitions,defaults,energyInfo,DT} from './physics.js?v=editorial1';
-import {translate, getLanguage, getLocale, initLanguage} from './i18n.js?v=explanations2';
+import {translate, getLanguage, getLocale, initLanguage} from './i18n.js?v=vectors1';
 const $=id=>document.getElementById(id), ids=Object.keys(definitions);
 const parameterDigits=step=>step<0.1?2:step<1?1:0;
 const fmt=(n,d=2)=>new Intl.NumberFormat(getLocale(),{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);

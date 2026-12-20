@@ -6,10 +6,10 @@ const topics = [
   es: ['Cómo cambia de forma la energía', 'Al levantar la masa del péndulo se realiza trabajo y aumenta la energía potencial gravitatoria del sistema masa–Tierra. Durante la bajada se transforma en energía cinética y durante la subida vuelve a ser potencial. Un muelle comprimido o estirado también acelera su carga. La resistencia convierte parte de la energía mecánica en energía interna de los cuerpos y del entorno.', 'Si la energía mecánica baja de 10 J a 7 J en un sistema aislado, su energía interna aumenta 3 J. Si el aire queda fuera del sistema, la energía transferida al aire cuenta como salida.'],
  }],
  ['damping', {
-  uk: ['Опір і коефіцієнт γ', 'У симуляціях сила опору напрямлена проти руху й пропорційна швидкості. У записі Fоп = −mγv величина γ — коефіцієнт опору на одиницю маси, у с⁻¹. Якщо швидкість подвоїти, модуль сили опору подвоїться, а потужність перетворення механічної енергії у внутрішню зросте вчетверо, бо потужність цього перетворення дорівнює mγv².', 'За більшого γ коливання маятника й вантажу на пружині згасають швидше. Графік дає змогу зіставити спад механічної енергії зі зростанням внутрішньої.'],
-  en: ['Resistance and the damping rate γ', 'The simulations use a resistive force opposite to the motion and proportional to velocity. In F = −mγv, γ is the drag coefficient per unit mass, in s⁻¹. Doubling speed doubles the force magnitude and quadruples the rate of mechanical energy conversion, mγv².', 'A larger γ damps the pendulum and spring oscillations faster. Compare the decline of mechanical energy with the rise in internal energy on the graph.'],
-  it: ['Resistenza e tasso di smorzamento γ', 'Nelle simulazioni la forza resistente è opposta al moto e proporzionale alla velocità. In F = −mγv, γ è il coefficiente di resistenza per unità di massa, in s⁻¹. Raddoppiare la velocità raddoppia la forza e quadruplica il tasso di conversione dell’energia meccanica, mγv².', 'Con γ maggiore le oscillazioni si smorzano più rapidamente. Confronta nel grafico la diminuzione dell’energia meccanica con l’aumento di quella interna.'],
-  es: ['Resistencia y tasa de amortiguamiento γ', 'En las simulaciones la fuerza de resistencia se opone al movimiento y es proporcional a la velocidad. En F = −mγv, γ es el coeficiente de resistencia por unidad de masa, en s⁻¹. Duplicar la rapidez duplica la fuerza y cuadruplica la tasa de conversión de energía mecánica, mγv².', 'Con un γ mayor las oscilaciones se amortiguan antes. Compara en el gráfico el descenso de la energía mecánica con el aumento de la interna.'],
+  uk: ['Опір і коефіцієнт γ', 'У симуляціях сила опору напрямлена проти руху й пропорційна швидкості. У записі F⃗_{оп} = −mγv⃗ величина γ — коефіцієнт опору на одиницю маси, у с⁻¹. Якщо швидкість подвоїти, модуль сили опору подвоїться, а потужність перетворення механічної енергії у внутрішню зросте вчетверо, бо потужність цього перетворення дорівнює mγv².', 'За більшого γ коливання маятника й вантажу на пружині згасають швидше. Графік дає змогу зіставити спад механічної енергії зі зростанням внутрішньої.'],
+  en: ['Resistance and the damping rate γ', 'The simulations use a resistive force opposite to the motion and proportional to velocity. In F⃗ = −mγv⃗, γ is the drag coefficient per unit mass, in s⁻¹. Doubling speed doubles the force magnitude and quadruples the rate of mechanical energy conversion, mγv².', 'A larger γ damps the pendulum and spring oscillations faster. Compare the decline of mechanical energy with the rise in internal energy on the graph.'],
+  it: ['Resistenza e tasso di smorzamento γ', 'Nelle simulazioni la forza resistente è opposta al moto e proporzionale alla velocità. In F⃗ = −mγv⃗, γ è il coefficiente di resistenza per unità di massa, in s⁻¹. Raddoppiare la velocità raddoppia la forza e quadruplica il tasso di conversione dell’energia meccanica, mγv².', 'Con γ maggiore le oscillazioni si smorzano più rapidamente. Confronta nel grafico la diminuzione dell’energia meccanica con l’aumento di quella interna.'],
+  es: ['Resistencia y tasa de amortiguamiento γ', 'En las simulaciones la fuerza de resistencia se opone al movimiento y es proporcional a la velocidad. En F⃗ = −mγv⃗, γ es el coeficiente de resistencia por unidad de masa, en s⁻¹. Duplicar la rapidez duplica la fuerza y cuadruplica la tasa de conversión de energía mecánica, mγv².', 'Con un γ mayor las oscilaciones se amortiguan antes. Compara en el gráfico el descenso de la energía mecánica con el aumento de la interna.'],
  }],
  ['friction', {
   uk: ['Тертя між поверхнями', 'Тертя спокою протидіє початку ковзання й може зростати до μₛN. Під час ковзання модуль сили сухого тертя в простій моделі дорівнює μₖN, де N — сила реакції опори. Коефіцієнти μₛ і μₖ безрозмірні та залежать від пари поверхонь. Під час ковзання тіла нагріваються, а механічна енергія зменшується.', 'У досліді з візком повзунок задає лінійний опір γ. Сухе тертя μₖN і втрати через кочення коліс потребують окремих моделей.'],
@@ -42,7 +42,7 @@ const topicFigures = {
  },
  damping:{
   experiment:'spring',
-  equations:['F<sub>{drag}</sub> = −mγv','P<sub>{drag}</sub> = mγv²','dE<sub>{mech}</sub>/dt = −P<sub>{drag}</sub>'],
+  equations:['F⃗<sub>{drag}</sub> = −mγv⃗','P<sub>{drag}</sub> = mγv²','dE<sub>{mech}</sub>/dt = −P<sub>{drag}</sub>'],
   symbols:['m','γ','v','Pdrag'],
   values:[[[1,'rate']],[[4,'rate']]],
   names:[['Швидкість v','Швидкість 2v'],['Speed v','Speed 2v'],['Velocità v','Velocità 2v'],['Rapidez v','Rapidez 2v']],
@@ -50,7 +50,7 @@ const topicFigures = {
  },
  friction:{
   experiment:'track',
-  equations:['|F<sub>s</sub>| ≤ μ<sub>s</sub>N','|F<sub>k</sub>| = μ<sub>k</sub>N','ΔU = μ<sub>k</sub>Nℓ'],
+  equations:['|F⃗<sub>s</sub>| ≤ μ<sub>s</sub>N','|F⃗<sub>k</sub>| = μ<sub>k</sub>N','ΔU = μ<sub>k</sub>Nℓ'],
   symbols:['μs','μk','N','ℓ','ΔU'],
   values:[[[12,'mechanical']],[[6,'mechanical'],[6,'internal']]],
   names:[['Перед ковзанням','Через 2 м'],['Before sliding','After 2 m'],['Prima di scivolare','Dopo 2 m'],['Antes de deslizar','Tras 2 m']],
@@ -58,8 +58,8 @@ const topicFigures = {
  },
  collisions:{
   experiment:'collision',
-  equations:['p = m₁v₁ + m₂v₂','p<sub>{before}</sub> = p<sub>{after}</sub>','e = |v₂′ − v₁′| / |v₁ − v₂|','ΔU = E<sub>{k},{before}</sub> − E<sub>{k},{after}</sub>'],
-  symbols:['p','m₁,m₂','v₁,v₂','v₁′,v₂′','e','ΔU'],
+  equations:['p⃗ = m₁v⃗₁ + m₂v⃗₂','p⃗<sub>{before}</sub> = p⃗<sub>{after}</sub>','e = |u₂ₓ − u₁ₓ| / |v₁ₓ − v₂ₓ|','ΔU = E<sub>{k},{before}</sub> − E<sub>{k},{after}</sub>'],
+  symbols:['p','m₁,m₂','v₁ₓ,v₂ₓ','u₁ₓ,u₂ₓ','e','ΔU'],
   values:[[[10,'kinetic']],[[2.5,'kinetic'],[7.5,'internal']]],
   names:[['Пружне, e = 1','Непружне, e = 0,5'],['Elastic, e = 1','Inelastic, e = 0.5'],['Elastico, e = 1','Anelastico, e = 0,5'],['Elástico, e = 1','Inelástico, e = 0,5']],
   captions:['У прикладі два однакові візки зближуються з однаковими за модулем швидкостями й разом мають 10 Дж. Після непружного удару з e = 0,5 кінетична енергія становить 2,5 Дж.','Two identical carts approach at equal speeds with 10 J of kinetic energy in total. After an inelastic collision with e = 0.5, 2.5 J remain as kinetic energy.','Due carrelli identici si avvicinano con velocità di uguale modulo e hanno in totale 10 J di energia cinetica. Dopo un urto anelastico con e = 0,5 restano 2,5 J di energia cinetica.','Dos carritos idénticos se acercan con la misma rapidez y tienen en total 10 J de energía cinética. Tras un choque inelástico con e = 0,5 quedan 2,5 J de energía cinética.'],
@@ -75,9 +75,9 @@ const topicFigures = {
 };
 
 const parameterLabels = {
- m:['маса','mass','massa','masa'], g:['прискорення вільного падіння','gravitational acceleration','accelerazione di gravità','aceleración de la gravedad'],
+ m:['маса','mass','massa','masa'], g:['модуль прискорення вільного падіння','magnitude of gravitational acceleration','modulo dell’accelerazione di gravità','módulo de la aceleración de la gravedad'],
  h:['висота над вибраним рівнем','height above the chosen reference','altezza rispetto al livello di riferimento','altura sobre el nivel de referencia'],
- v:['швидкість','velocity','velocità','velocidad'], k:['жорсткість пружини','spring stiffness','costante elastica','constante elástica'],
+ v:['модуль швидкості, зі стрілкою — вектор швидкості','speed, with an arrow it denotes velocity','modulo della velocità, con la freccia indica il vettore velocità','rapidez, con flecha representa el vector velocidad'], k:['жорсткість пружини','spring stiffness','costante elastica','constante elástica'],
  x:['видовження або стиснення пружини','spring extension or compression','allungamento o compressione della molla','alargamiento o compresión del muelle'],
  γ:['коефіцієнт затухання','damping rate','tasso di smorzamento','tasa de amortiguamiento'],
  Pdrag:['потужність, з якою механічна енергія переходить у внутрішню','rate at which mechanical energy becomes internal energy','potenza con cui l’energia meccanica si trasforma in energia interna','potencia con la que la energía mecánica se transforma en energía interna'],
@@ -86,10 +86,10 @@ const parameterLabels = {
  N:['модуль сили реакції опори','magnitude of the normal force','modulo della reazione normale','módulo de la fuerza normal'],
  ℓ:['відстань ковзання за сталої сили тертя','sliding distance at constant friction','distanza percorsa con attrito costante','distancia de deslizamiento con rozamiento constante'],
  ΔU:['приріст внутрішньої енергії в моделі','increase in internal energy in the model','aumento di energia interna nel modello','aumento de energía interna en el modelo'],
- p:['сумарний імпульс двох візків','total momentum of both carts','quantità di moto totale dei due carrelli','cantidad de movimiento total de los dos carritos'],
+ p:['вектор сумарного імпульсу візків','total momentum vector of both carts','vettore quantità di moto totale dei carrelli','vector de cantidad de movimiento total de los carritos'],
  'm₁,m₂':['маси візків','cart masses','masse dei carrelli','masas de los carritos'],
- 'v₁,v₂':['швидкості перед зіткненням','velocities before impact','velocità prima dell’urto','velocidades antes del choque'],
- 'v₁′,v₂′':['швидкості після зіткнення','velocities after impact','velocità dopo l’urto','velocidades después del choque'],
+ 'v₁ₓ,v₂ₓ':['проєкції швидкостей на вісь x до удару','signed x components of velocity before impact','componenti lungo x delle velocità prima dell’urto','componentes de las velocidades en x antes del choque'],
+ 'u₁ₓ,u₂ₓ':['проєкції швидкостей на вісь x після удару','signed x components of velocity after impact','componenti lungo x delle velocità dopo l’urto','componentes de las velocidades en x después del choque'],
  e:['коефіцієнт відновлення','coefficient of restitution','coefficiente di restituzione','coeficiente de restitución'],
  P:['електрична потужність','electrical power','potenza elettrica','potencia eléctrica'],
  t:['час роботи лампи','lamp running time','tempo di funzionamento della lampada','tiempo de funcionamiento de la lámpara'],
@@ -97,7 +97,7 @@ const parameterLabels = {
  Q:['теплота, передана довкіллю','heat transferred to the surroundings','calore ceduto all’ambiente','calor cedido al entorno'],
  'E₀':['початковий запас енергії батареї','initial stored energy of the battery','energia iniziale immagazzinata nella batteria','energía almacenada inicialmente en la pila'],
 };
-const parameterUnits = {m:'kg',g:'m/s²',h:'m',v:'m/s',k:'N/m',x:'m',γ:'s⁻¹',Pdrag:'W',N:'N',ℓ:'m',ΔU:'J',p:'kg·m/s','m₁,m₂':'kg','v₁,v₂':'m/s','v₁′,v₂′':'m/s',P:'W',t:'s',Q:'J','E₀':'J'};
+const parameterUnits = {m:'kg',g:'m/s²',h:'m',v:'m/s',k:'N/m',x:'m',γ:'s⁻¹',Pdrag:'W',N:'N',ℓ:'m',ΔU:'J',p:'kg·m/s','m₁,m₂':'kg','v₁ₓ,v₂ₓ':'m/s','u₁ₓ,u₂ₓ':'m/s',P:'W',t:'s',Q:'J','E₀':'J'};
 const ukrainianUnits = {'kg':'кг','m/s²':'м/с²','m':'м','m/s':'м/с','N/m':'Н/м','s⁻¹':'с⁻¹','W':'Вт','N':'Н','J':'Дж','kg·m/s':'кг·м/с','s':'с'};
 const subs = [
  {p:'п',k:'к',spring:'пруж',mech:'мех',drag:'оп',before:'до',after:'після',light:'світло',run:'роботи'},
@@ -140,7 +140,7 @@ export function energyTopics(language, experimentURL){
   const symbols=figure.symbols.map(symbol=>{
    const rawUnit=parameterUnits[symbol];
    const unit=rawUnit?(i===0?ukrainianUnits[rawUnit]:rawUnit):null;
-   const display={μs:'μ<sub>s</sub>',μk:'μ<sub>k</sub>',Pdrag:notation('P<sub>{drag}</sub>')}[symbol]??symbol;
+   const display={p:'p⃗',v:'v, v⃗',μs:'μ<sub>s</sub>',μk:'μ<sub>k</sub>',Pdrag:notation('P<sub>{drag}</sub>')}[symbol]??symbol;
    return `<div><dt>${display}</dt><dd>${parameterLabels[symbol][i]}${unit?', '+unit:''}</dd></div>`;
   }).join('');
   return `<section id="energy-${id}" class="energy-topic">
