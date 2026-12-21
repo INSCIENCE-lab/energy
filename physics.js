@@ -14,8 +14,12 @@ export class Experiment {
   constructor(id,params={},losses=false){
     if(!definitions[id])throw new Error('Unknown experiment');
     this.id=id;this.p={...defaults(id),...params};
-    for(const [key,, ,min,max] of definitions[id].params){if(!Number.isFinite(this.p[key])||this.p[key]<min||this.p[key]>max)throw new Error('Invalid parameter: '+key);}
-    this.losses=losses;this.t=0;this.q=0;this.done=false;
+    for(const [key,, ,min,max] of definitions[id].params){if(!losses&&key==='damping'&&this.p[key]===0)continue;if(!Number.isFinite(this.p[key])||this.p[key]<min||this.p[key]>max)throw new Error('Invalid parameter: '+key);}
+    this.losses=losses&&!(id==='collision'&&this.p.restitution===1);
+    if(!this.losses){
+      if(id==='collision')this.p.restitution=1;
+      if('damping' in this.p)this.p.damping=0;
+    }this.t=0;this.q=0;this.done=false;
     const p=this.p;
     this.y=id==='pendulum'?[p.angle*Math.PI/180,0,0]:id==='spring'?[p.amplitude,0,0]:id==='track'?[-Math.sqrt(5*p.height),0,0]:[0,0,0];
     if(id==='collision'){
@@ -31,12 +35,27 @@ export class Experiment {
     if(this.id==='track'){const R=2.5,a=1+x*x/(R*R);return[v,-(x/(R*R)*v*v+G*x/R)/a-d*v,p.mass*a*d*v*v];}
     return[0,0,0];
   }
-  step(dt=DT){
+  step(dt=DT,stopAtBottom=false){
     if(this.done)return;
     const maxTime=this.id==='lamp'?this.p.capacity/this.p.power:this.id==='collision'?this.contactTime+3:definitions[this.id].limit;
     dt=Math.min(dt,maxTime-this.t);
-    if(['pendulum','spring','track'].includes(this.id)){this.y=rk4(this.y,dt,y=>this.derivative(y));this.q=this.y[2];}
+    let crossed=false;
+    if(['pendulum','spring','track'].includes(this.id)){
+      const evolve=h=>rk4(this.y,h,y=>this.derivative(y));
+      let next=evolve(dt);
+      if(stopAtBottom&&this.id==='pendulum'&&this.y[0]!==0&&this.y[0]*next[0]<=0){
+        // Solve the crossing within this step. Advance the energy integral to the same instant.
+        let low=0,high=dt;
+        for(let i=0;i<28;i++){
+          const mid=(low+high)/2;
+          if(evolve(mid)[0]*this.y[0]>0)low=mid;else high=mid;
+        }
+        dt=(low+high)/2;next=evolve(dt);next[0]=0;crossed=true;
+      }
+      this.y=next;this.q=this.y[2];
+    }
     this.t+=dt;this.done=this.t>=maxTime-1e-9;
+    return crossed;
   }
   snapshot(){const p=this.p,[x,v]=this.y;let e={},state={};
     if(this.id==='pendulum'){const h=p.length*(1-Math.cos(x));e={potential:p.mass*G*h,kinetic:0.5*p.mass*(p.length*v)**2,thermal:this.q};state={angle:x,height:h,speed:Math.abs(v*p.length),position:p.length*Math.sin(x)};}
@@ -47,7 +66,7 @@ export class Experiment {
       state={x1:-2+p.velocity*pre+this.post[0]*post,x2:2+p.velocity2*pre+this.post[1]*post,v1,v2,hit,momentum:p.mass*v1+p.mass2*v2,speed:Math.abs(v1)};
       e={kinetic1:0.5*p.mass*v1*v1,kinetic2:0.5*p.mass2*v2*v2,thermal:hit?this.collisionHeat:0};
     }
-    if(this.id==='lamp'){const used=Math.min(p.capacity,p.power*this.t),eta=p.efficiency/100;e={chemical:p.capacity-used,light:used*eta,thermal:used*(1-eta)};state={remaining:1-used/p.capacity,power:used<p.capacity?p.power:0,eta,speed:0};}
+    if(this.id==='lamp'){const used=Math.min(p.capacity,p.power*this.t),eta=p.efficiency/100;e={chemical:p.capacity-used,light:used*eta,thermal:used*(1-eta)};state={remaining:1-used/p.capacity,power:this.t>0&&used<p.capacity?p.power:0,eta,speed:0};}
     const total=Object.values(e).reduce((a,b)=>a+b,0);return {t:this.t,e,state,total,error:this.initial?(total-this.initial)/this.initial:0,initial:this.initial??total};
   }
 }

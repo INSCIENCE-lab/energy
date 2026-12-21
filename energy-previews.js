@@ -1,5 +1,5 @@
-import {Experiment,defaults,energyInfo,DT} from './physics.js?v=energy-visuals1';
-import {energyScene} from './energy-scene.js';
+import {Experiment,defaults,energyInfo,DT} from './physics.js?v=labreview1';
+import {energyScene} from './energy-scene.js?v=labreview1';
 
 const copy={
  uk:{actions:['Відкрити дослід','Показати рух','Призупинити'],cards:[
